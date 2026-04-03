@@ -196,7 +196,6 @@
         input[type="date"]::-webkit-calendar-picker-indicator { filter:invert(.5) sepia(1) saturate(5) hue-rotate(5deg); cursor:pointer; opacity:.6; }
 
         /* ── Campos destaque (Data, Mês, Responsável, Categoria) ── */
-        .form-group-highlight { }
         .label-highlight {
             font-family: 'DM Serif Display', serif !important;
             font-size: 1.05rem !important;
@@ -233,6 +232,136 @@
         .form-group-cat { grid-column: 1 / -1; }
         .form-group-cat select { font-size: 1rem; padding: 14px; }
 
+        /* ── Nova Categoria (campo customizado) ── */
+        #nova-cat-wrap {
+            grid-column: 1 / -1;
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            animation: fadeUp .3s ease both;
+        }
+        #nova-cat-wrap.visible { display: flex; }
+
+        .nova-cat-inner {
+            display: flex;
+            gap: 10px;
+            align-items: stretch;
+        }
+        .nova-cat-inner input {
+            flex: 1;
+            border-color: rgba(240,170,0,.5);
+            background: rgba(240,170,0,.05);
+            font-size: 1rem;
+            padding: 13px 14px;
+        }
+        .nova-cat-inner input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px var(--gold-dim);
+            background: var(--surface-2);
+        }
+        .btn-add-cat {
+            font-family: 'DM Sans', sans-serif;
+            font-size: .88rem;
+            font-weight: 700;
+            padding: 0 20px;
+            background: var(--gold);
+            color: #0a0f1e;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--t);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .btn-add-cat:hover { background: var(--gold-light); transform: translateY(-1px); }
+        .btn-add-cat:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+        .nova-cat-hint {
+            font-size: .78rem;
+            color: var(--gold);
+            opacity: .7;
+            padding-left: 2px;
+        }
+
+        /* ── Gerenciar Categorias Modal ── */
+        .modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(8,13,26,.85);
+            backdrop-filter: blur(4px);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 2000;
+            opacity: 0; pointer-events: none;
+            transition: opacity .3s ease;
+        }
+        .modal-overlay.show { opacity: 1; pointer-events: all; }
+        .modal {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            width: 100%;
+            max-width: 480px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-md);
+            transform: translateY(16px);
+            transition: transform .3s ease;
+        }
+        .modal-overlay.show .modal { transform: translateY(0); }
+        .modal-header {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 24px;
+        }
+        .modal-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            display: flex; align-items: center; gap: 10px;
+        }
+        .modal-title::before {
+            content: ''; display: inline-block; width: 4px; height: 18px;
+            background: var(--gold); border-radius: 99px;
+        }
+        .btn-modal-close {
+            background: transparent; border: 1px solid var(--border);
+            color: var(--text-muted); font-size: 1rem;
+            width: 32px; height: 32px; border-radius: 8px;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            transition: var(--t);
+        }
+        .btn-modal-close:hover { border-color: var(--red); color: var(--red); background: var(--red-dim); }
+
+        .cat-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+        .cat-item {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 10px 14px;
+            background: var(--bg-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            transition: var(--t);
+        }
+        .cat-item:hover { border-color: rgba(255,255,255,.12); background: var(--surface-2); }
+        .cat-item-name { font-size: .9rem; color: var(--text-secondary); }
+        .cat-item-badge {
+            font-size: .68rem; font-weight: 600; padding: 2px 8px;
+            border-radius: 99px; text-transform: uppercase; letter-spacing: .5px;
+        }
+        .cat-item-badge.padrao {
+            background: var(--gold-dim); color: var(--gold);
+            border: 1px solid rgba(240,170,0,.2);
+        }
+        .cat-item-badge.custom {
+            background: var(--blue-dim); color: #93c5fd;
+            border: 1px solid rgba(59,130,246,.2);
+        }
+        .btn-cat-delete {
+            background: transparent; border: 1px solid transparent;
+            color: var(--text-muted); font-size: .85rem;
+            padding: 4px 8px; border-radius: 6px;
+            cursor: pointer; transition: var(--t);
+        }
+        .btn-cat-delete:hover { border-color: var(--red); color: var(--red); background: var(--red-dim); }
+
         /* ── Buttons ── */
         .btn {
             font-family:'DM Sans',sans-serif; font-size:.9rem; font-weight:600;
@@ -262,6 +391,7 @@
         .btn-danger:hover { background:var(--red); color:#fff; }
 
         .actions-bar { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+        .actions-bar-right { display:flex; gap:10px; align-items:center; }
 
         /* ── Loading ── */
         .loading-overlay {
@@ -337,6 +467,221 @@
         .grafico-wrapper canvas { width:100% !important; height:260px !important; }
         .grafico-wrapper.full { grid-column:1/-1; }
 
+        /* ── Lembretes — Abas ── */
+        .lem-tabs {
+            display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap;
+        }
+        .lem-tab {
+            font-family: 'DM Sans', sans-serif; font-size: .88rem; font-weight: 600;
+            padding: 10px 20px; border-radius: var(--radius-sm);
+            background: var(--surface); border: 1px solid var(--border);
+            color: var(--text-secondary); cursor: pointer; transition: var(--t);
+            display: flex; align-items: center; gap: 7px; position: relative;
+        }
+        .lem-tab:hover { border-color: rgba(255,255,255,.15); color: var(--text-primary); }
+        .lem-tab.active { background: var(--gold-dim); border-color: rgba(240,170,0,.4); color: var(--gold); }
+        .tab-count {
+            background: var(--surface-2); border: 1px solid var(--border);
+            font-size: .7rem; padding: 1px 7px; border-radius: 99px;
+            color: var(--text-muted); font-weight: 700;
+        }
+        .lem-tab.active .tab-count { background: rgba(240,170,0,.15); border-color: rgba(240,170,0,.3); color: var(--gold); }
+        .tab-dot {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: var(--red); box-shadow: 0 0 6px rgba(239,68,68,.6);
+            animation: pulse-dot 1.6s ease-in-out infinite;
+        }
+        @keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+        /* ── Lembretes — Lista ── */
+        .lem-lista { display: flex; flex-direction: column; gap: 16px; }
+        .lem-empty {
+            text-align: center; padding: 56px 20px;
+            color: var(--text-muted); font-size: .9rem;
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+        }
+
+        /* ── Lembretes — NOVO Card ── */
+        .lem-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            transition: var(--t);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .lem-card:hover { transform: translateY(-2px); box-shadow: 0 16px 48px rgba(0,0,0,.6); }
+        .lem-card.lem-card-done { opacity: .5; filter: grayscale(.3); }
+        .lem-card.lem-card-done:hover { opacity: .75; }
+
+        /* ── Faixa de urgência no topo ── */
+        .lem-urgency-bar {
+            height: 5px; width: 100%;
+            background: var(--border);
+        }
+        .venc-vencido .lem-urgency-bar { background: var(--red); box-shadow: 0 0 16px rgba(239,68,68,.5); }
+        .venc-hoje    .lem-urgency-bar { background: #f97316; box-shadow: 0 0 16px rgba(249,115,22,.4);
+            background: linear-gradient(90deg, #f97316, #ef4444, #f97316);
+            background-size: 200% 100%; animation: slide-bar 1.8s linear infinite; }
+        .venc-urgente .lem-urgency-bar { background: var(--gold); box-shadow: 0 0 12px rgba(240,170,0,.4); }
+        .venc-proximo .lem-urgency-bar { background: var(--blue); }
+        .venc-normal  .lem-urgency-bar { background: var(--border); }
+        .venc-ok      .lem-urgency-bar { background: var(--green); }
+        @keyframes slide-bar {
+            0%   { background-position: 0% 0%; }
+            100% { background-position: 200% 0%; }
+        }
+
+        /* ── Corpo do card ── */
+        .lem-card-body {
+            display: flex; align-items: stretch; gap: 0;
+        }
+
+        /* ── Bloco de Countdown (esquerda) ── */
+        .lem-countdown {
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            min-width: 110px; padding: 22px 16px;
+            border-right: 1px solid var(--border);
+            flex-shrink: 0; position: relative; overflow: hidden;
+            background: var(--bg-2);
+        }
+        .lem-countdown::after {
+            content: ''; position: absolute; inset: 0;
+            opacity: 0; transition: opacity .3s;
+        }
+        .venc-vencido .lem-countdown { background: rgba(239,68,68,.08); border-right-color: rgba(239,68,68,.2); }
+        .venc-hoje    .lem-countdown { background: rgba(249,115,22,.08); border-right-color: rgba(249,115,22,.2); }
+        .venc-urgente .lem-countdown { background: rgba(240,170,0,.07); border-right-color: rgba(240,170,0,.2); }
+        .venc-proximo .lem-countdown { background: rgba(59,130,246,.06); border-right-color: rgba(59,130,246,.15); }
+        .venc-ok      .lem-countdown { background: rgba(34,197,94,.06);  border-right-color: rgba(34,197,94,.15); }
+
+        .lem-cd-number {
+            font-family: 'DM Serif Display', serif;
+            font-size: 3rem; line-height: 1; font-weight: 400;
+            letter-spacing: -2px;
+        }
+        .venc-vencido .lem-cd-number { color: var(--red);   text-shadow: 0 0 30px rgba(239,68,68,.4); }
+        .venc-hoje    .lem-cd-number { color: #f97316;      text-shadow: 0 0 30px rgba(249,115,22,.4); animation: flicker .9s ease-in-out infinite; }
+        .venc-urgente .lem-cd-number { color: var(--gold);  text-shadow: 0 0 24px rgba(240,170,0,.4); }
+        .venc-proximo .lem-cd-number { color: #93c5fd; }
+        .venc-normal  .lem-cd-number { color: var(--text-secondary); }
+        .venc-ok      .lem-cd-number { color: var(--green); font-size: 2.4rem; }
+        @keyframes flicker {
+            0%,100%{opacity:1} 45%{opacity:.6} 55%{opacity:.9}
+        }
+
+        .lem-cd-label {
+            font-size: .6rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1.2px; margin-top: 4px; text-align: center;
+        }
+        .venc-vencido .lem-cd-label { color: var(--red);    opacity:.8; }
+        .venc-hoje    .lem-cd-label { color: #f97316;       opacity:.9; }
+        .venc-urgente .lem-cd-label { color: var(--gold);   opacity:.8; }
+        .venc-proximo .lem-cd-label { color: #93c5fd;       opacity:.7; }
+        .venc-normal  .lem-cd-label { color: var(--text-muted); }
+        .venc-ok      .lem-cd-label { color: var(--green);  opacity:.8; }
+
+        .lem-cd-date {
+            font-size: .68rem; color: var(--text-muted); margin-top: 8px;
+            text-align: center; font-weight: 500;
+        }
+
+        /* ── Conteúdo principal ── */
+        .lem-card-content {
+            flex: 1; padding: 20px 22px; display: flex;
+            flex-direction: column; justify-content: space-between; gap: 12px;
+            min-width: 0;
+        }
+        .lem-card-top-row {
+            display: flex; align-items: flex-start;
+            justify-content: space-between; gap: 12px;
+        }
+        .lem-descricao {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.15rem; font-weight: 400;
+            color: var(--text-primary); line-height: 1.3;
+        }
+        .lem-obs {
+            font-size: .8rem; color: var(--text-muted);
+            font-style: italic; margin-top: 4px; line-height: 1.4;
+        }
+        .lem-valor-wrap { flex-shrink: 0; text-align: right; }
+        .lem-valor {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.5rem; font-weight: 400; color: var(--gold);
+            line-height: 1;
+        }
+        .lem-valor-label {
+            font-size: .65rem; color: var(--text-muted); text-transform: uppercase;
+            letter-spacing: .8px; margin-top: 3px; font-weight: 600;
+        }
+
+        /* ── Status pill ── */
+        .lem-status-pill {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: .72rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: .6px; padding: 4px 12px; border-radius: 99px;
+        }
+        .pill-vencido { background: var(--red-dim);              color: var(--red);   border: 1px solid rgba(239,68,68,.3); }
+        .pill-hoje    { background: rgba(249,115,22,.12);         color: #f97316;      border: 1px solid rgba(249,115,22,.3); }
+        .pill-urgente { background: var(--gold-dim);              color: var(--gold);  border: 1px solid rgba(240,170,0,.3); }
+        .pill-proximo { background: var(--blue-dim);              color: #93c5fd;      border: 1px solid rgba(59,130,246,.3); }
+        .pill-normal  { background: var(--surface-2);             color: var(--text-muted); border: 1px solid var(--border); }
+        .pill-ok      { background: var(--green-dim);             color: var(--green); border: 1px solid rgba(34,197,94,.3); }
+        .pill-dot {
+            width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+        }
+        .pill-vencido .pill-dot { background: var(--red);   box-shadow: 0 0 5px rgba(239,68,68,.8); animation: pulse-dot 1s ease-in-out infinite; }
+        .pill-hoje    .pill-dot { background: #f97316;       box-shadow: 0 0 5px rgba(249,115,22,.8); animation: pulse-dot 1s ease-in-out infinite; }
+        .pill-urgente .pill-dot { background: var(--gold);   box-shadow: 0 0 5px rgba(240,170,0,.8); animation: pulse-dot 1.5s ease-in-out infinite; }
+        .pill-proximo .pill-dot { background: #93c5fd; }
+        .pill-normal  .pill-dot { background: var(--text-muted); }
+        .pill-ok      .pill-dot { background: var(--green); }
+
+        /* ── Ações ── */
+        .lem-card-actions {
+            display: flex; gap: 8px; align-items: center;
+            padding-top: 12px; border-top: 1px solid var(--border);
+        }
+        .btn-lem-acao {
+            font-family: 'DM Sans', sans-serif; font-size: .85rem; font-weight: 700;
+            padding: 9px 20px; border-radius: var(--radius-sm); cursor: pointer;
+            background: var(--green-dim); color: var(--green);
+            border: 1px solid rgba(34,197,94,.3); transition: var(--t);
+            display: flex; align-items: center; gap: 6px;
+        }
+        .btn-lem-acao:hover { background: var(--green); color: #fff; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(34,197,94,.3); }
+        .btn-lem-reabrir {
+            font-family: 'DM Sans', sans-serif; font-size: .82rem; font-weight: 600;
+            padding: 9px 16px; border-radius: var(--radius-sm); cursor: pointer;
+            background: transparent; color: var(--text-muted);
+            border: 1px solid var(--border); transition: var(--t);
+        }
+        .btn-lem-reabrir:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
+        .btn-lem-del {
+            font-family: 'DM Sans', sans-serif; font-size: .8rem; font-weight: 600;
+            padding: 9px 14px; border-radius: var(--radius-sm); cursor: pointer;
+            background: transparent; color: var(--text-muted);
+            border: 1px solid transparent; transition: var(--t); margin-left: auto;
+        }
+        .btn-lem-del:hover { background: var(--red-dim); color: var(--red); border-color: rgba(239,68,68,.2); }
+
+        /* ── Responsive lembretes ── */
+        @media(max-width:600px) {
+            .lem-countdown { min-width: 82px; padding: 16px 10px; }
+            .lem-cd-number { font-size: 2.2rem; }
+            .lem-card-content { padding: 14px 16px; }
+            .lem-descricao { font-size: 1rem; }
+            .lem-valor { font-size: 1.2rem; }
+            .lem-tabs { gap: 6px; }
+            .lem-tab { font-size: .8rem; padding: 8px 14px; }
+            .lem-card-top-row { flex-direction: column; gap: 6px; }
+        }
+
         /* ── Responsive ── */
         @media(max-width:700px){
             body{padding:20px 14px 48px;}
@@ -348,6 +693,7 @@
             thead th:first-child,tbody td:first-child{padding-left:18px;}
             thead th:last-child,tbody td:last-child{padding-right:18px;}
             .actions-bar{flex-direction:column;gap:12px;align-items:stretch;}
+            .actions-bar-right{flex-direction:column;}
             .graficos-grid{grid-template-columns:1fr;}
             .grafico-wrapper.full{grid-column:1;}
         }
@@ -364,11 +710,24 @@
 <div id="toast"></div>
 
 <!-- ══════════════════════════════
+     MODAL — Gerenciar Categorias
+══════════════════════════════ -->
+<div class="modal-overlay" id="modal-cats">
+    <div class="modal">
+        <div class="modal-header">
+            <p class="modal-title">Gerenciar Categorias</p>
+            <button class="btn-modal-close" onclick="fecharModalCats()">×</button>
+        </div>
+        <div class="cat-list" id="cat-list"></div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════
      PAGE 0 — LOGIN
 ══════════════════════════════ -->
 <div id="page-login" class="page">
     <div class="login-header">
-        <div class="login-logo"></div>
+        <div class="login-logo">FIN</div>
         <h1>Controle <span>Financeiro</span></h1>
         <p class="page-subtitle" style="margin-top:8px">Acesso restrito à família</p>
     </div>
@@ -445,13 +804,16 @@
                     <option value="Miguel">Miguel</option>
                 </select>
             </div>
+
+            <!-- Categoria — ocupa linha inteira -->
             <div class="form-group form-group-cat form-group-highlight">
                 <label for="descricao" class="label-highlight">
                     Categoria da despesa
                 </label>
                 <p class="field-hint">Onde o dinheiro foi gasto?</p>
-                <select id="descricao" required>
+                <select id="descricao" required onchange="onCatChange(this.value)">
                     <option value="" disabled selected>Selecione a categoria</option>
+                    <!-- Opções padrão -->
                     <option value="Alimentação">Alimentação</option>
                     <option value="Transporte">Transporte</option>
                     <option value="Moradia">Moradia</option>
@@ -464,7 +826,30 @@
                     <option value="Investimentos">Investimentos</option>
                     <option value="Receita">Receita</option>
                     <option value="Outros">Outros</option>
+                    <!-- Separador -->
+                    <option disabled>──────────────────</option>
+                    <!-- Categorias customizadas são inseridas aqui via JS -->
+                    <!-- Opção para criar nova -->
+                    <option value="__nova__">＋ Criar nova categoria...</option>
                 </select>
+            </div>
+
+            <!-- Campo de nova categoria (oculto até selecionar __nova__) -->
+            <div id="nova-cat-wrap">
+                <label class="label-highlight" style="padding-left:10px;border-left:3px solid var(--gold)">
+                    Nome da nova categoria
+                </label>
+                <p class="field-hint">Digite o nome e clique em "Adicionar"</p>
+                <div class="nova-cat-inner">
+                    <input type="text" id="nova-cat-input"
+                           placeholder="Ex: Academia, Pet, Assinaturas..."
+                           maxlength="40"
+                           oninput="this.value = this.value.replace(/[<>\"']/g,'')">
+                    <button type="button" class="btn-add-cat" id="btn-add-cat" onclick="adicionarCategoria()">
+                        Adicionar
+                    </button>
+                </div>
+                <p class="nova-cat-hint">A categoria ficará disponível para todos da família</p>
             </div>
 
             <!-- Seção: Valores -->
@@ -491,7 +876,7 @@
                 </div>
             </div>
 
-            <button type="submit" class="btn btn-primary" id="btn-salvar">✦ Salvar Lançamento</button>
+            <button type="submit" class="btn btn-primary" id="btn-salvar">Salvar Lançamento</button>
         </form>
     </div>
 
@@ -500,7 +885,14 @@
             <div class="status-dot" id="status-dot"></div>
             <span id="status-text">Conectando...</span>
         </div>
-        <button class="btn btn-secondary" onclick="irParaGraficos()">📊 Ver Gráficos</button>
+        <div class="actions-bar-right">
+            <button class="btn btn-secondary" onclick="abrirModalCats()">Categorias</button>
+            <button class="btn btn-secondary" onclick="irParaLembretes()" style="position:relative">
+                Lembretes
+                <span id="badge-lembretes" style="display:none;position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;font-size:.65rem;font-weight:700;min-width:18px;height:18px;border-radius:99px;align-items:center;justify-content:center;padding:0 4px;border:2px solid var(--bg);">0</span>
+            </button>
+            <button class="btn btn-secondary" onclick="irParaGraficos()">Ver Gráficos</button>
+        </div>
     </div>
 
     <div class="card table-card">
@@ -529,7 +921,7 @@
 ══════════════════════════════ -->
 <div id="page-graficos" class="page">
     <div class="page-header">
-        <h1>📊 <span>Dashboard</span></h1>
+        <h1>Dashboard <span>Financeiro</span></h1>
         <p class="page-subtitle">Visão geral das finanças</p>
     </div>
 
@@ -552,12 +944,99 @@
     </div>
 </div>
 
+<!-- ══════════════════════════════
+     PAGE 3 — LEMBRETES
+══════════════════════════════ -->
+<div id="page-lembretes" class="page">
+    <div class="page-header">
+        <h1>Lembretes e <span>Avisos</span></h1>
+        <p class="page-subtitle">Boletos, pagamentos e valores a receber</p>
+    </div>
+
+    <div style="text-align:center;margin-bottom:32px;">
+        <button class="btn btn-secondary" onclick="irParaIndex()">← Voltar ao Controle</button>
+    </div>
+
+    <!-- Formulário -->
+    <div class="card form-card">
+        <p class="card-title">Novo Lembrete</p>
+        <form id="form-lembrete">
+            <div class="form-section-label">Tipo e descrição</div>
+
+            <div class="form-group form-group-highlight">
+                <label for="lem-tipo" class="label-highlight">Tipo</label>
+                <p class="field-hint">O que é esse lembrete?</p>
+                <select id="lem-tipo" required>
+                    <option value="boleto">Boleto</option>
+                    <option value="pagamento">Pagamento / Conta</option>
+                    <option value="recebimento">Valor a Receber</option>
+                </select>
+            </div>
+            <div class="form-group form-group-highlight">
+                <label for="lem-vencimento" class="label-highlight">Vencimento / Data</label>
+                <p class="field-hint">Quando vence ou deve ser recebido?</p>
+                <input type="date" id="lem-vencimento" required>
+            </div>
+            <div class="form-group form-group-cat form-group-highlight">
+                <label for="lem-descricao" class="label-highlight">Descrição</label>
+                <p class="field-hint">Ex: Conta de luz, Aluguel, Salário de João...</p>
+                <input type="text" id="lem-descricao" placeholder="Descreva o lembrete..." maxlength="80" required
+                       oninput="this.value = this.value.replace(/[<>]/g,'')">
+            </div>
+
+            <div class="form-section-label">Valor e observações (opcionais)</div>
+
+            <div class="form-group">
+                <label for="lem-valor">
+                    <span style="color:var(--gold);font-weight:700;">Valor</span>
+                    <span class="lbl-hint">opcional</span>
+                </label>
+                <div class="input-wrap">
+                    <span class="input-prefix" style="color:var(--gold);opacity:.9">R$</span>
+                    <input type="number" step="0.01" min="0" max="9999999" id="lem-valor" placeholder="0,00">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="lem-obs">
+                    <span style="color:var(--text-secondary);font-weight:600;">Observação</span>
+                    <span class="lbl-hint">opcional</span>
+                </label>
+                <input type="text" id="lem-obs" placeholder="Alguma nota adicional..." maxlength="200"
+                       oninput="this.value = this.value.replace(/[<>]/g,'')">
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="btn-salvar-lembrete">Salvar Lembrete</button>
+        </form>
+    </div>
+
+    <!-- Abas -->
+    <div class="lem-tabs">
+        <button class="lem-tab active" data-aba="boleto" onclick="mudarAbaLembrete('boleto')">
+            <span class="tab-dot" style="display:none"></span>
+            Boletos <span class="tab-count">0</span>
+        </button>
+        <button class="lem-tab" data-aba="pagamento" onclick="mudarAbaLembrete('pagamento')">
+            <span class="tab-dot" style="display:none"></span>
+            Pagamentos <span class="tab-count">0</span>
+        </button>
+        <button class="lem-tab" data-aba="recebimento" onclick="mudarAbaLembrete('recebimento')">
+            <span class="tab-dot" style="display:none"></span>
+            Recebimentos <span class="tab-count">0</span>
+        </button>
+    </div>
+
+    <!-- Lista -->
+    <div id="lem-lista" class="lem-lista">
+        <div class="lem-empty">Carregando...</div>
+    </div>
+</div>
+
 <!-- Firebase SDK -->
 <script type="module">
 import { initializeApp }
     from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import { getFirestore, collection, addDoc, deleteDoc,
-         doc, onSnapshot, query, orderBy, serverTimestamp }
+import { getFirestore, collection, addDoc, deleteDoc, getDocs,
+         doc, onSnapshot, query, orderBy, serverTimestamp, updateDoc }
     from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }
     from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
@@ -579,16 +1058,28 @@ const EMAILS_AUTORIZADOS = [
     "neiapr@terra.com.br"
 ];
 
+// ── Categorias padrão (imutáveis) ────────────
+const CATS_PADRAO = [
+    'Alimentação','Transporte','Moradia','Saúde','Educação',
+    'Lazer','Vestuário','Serviços e Contas','Farmácia',
+    'Investimentos','Receita','Outros'
+];
+
 const app  = initializeApp(firebaseConfig);
 const db   = getFirestore(app);
 const auth = getAuth(app);
 const col  = collection(db, "lancamentos");
+const colCats = collection(db, "categorias"); // coleção de categorias customizadas
+const colLembretes = collection(db, "lembretes"); // coleção de lembretes/boletos
 
-let unsubscribeSnapshot = null; // para cancelar o listener ao deslogar
+let unsubscribeSnapshot = null;
+let unsubscribeCats = null;
+let unsubscribeLembretes = null;
+let dadosGlobal = [];
+let categoriasCustom = []; // { firestoreId, nome }
+let lembretesGlobal = []; // { firestoreId, tipo, descricao, valor, vencimento, status, obs }
 
 // ── Helpers ───────────────────────────────────
-
-// SEGURANÇA: Escapar HTML para prevenir XSS
 function escHtml(str) {
     if (str === null || str === undefined) return '—';
     return String(str)
@@ -599,18 +1090,26 @@ function escHtml(str) {
         .replace(/'/g, '&#x27;');
 }
 
-// SEGURANÇA: Validar número antes de usar
 function validarNumero(val) {
     const n = parseFloat(val);
     if (isNaN(n) || n < 0 || n > 9999999) return 0;
-    return Math.round(n * 100) / 100; // limita a 2 casas decimais
+    return Math.round(n * 100) / 100;
+}
+
+function validarCategoria(nome) {
+    if (!nome || typeof nome !== 'string') return false;
+    const s = nome.trim();
+    if (s.length < 2 || s.length > 40) return false;
+    // Permite letras (incluindo acentuadas), números, espaços e hífen
+    if (!/^[\p{L}\p{N}\s\-&]+$/u.test(s)) return false;
+    return true;
 }
 
 const fmt = v => 'R$ ' + Number(v).toFixed(2).replace('.', ',');
 
 function showToast(msg, erro = false) {
     const t = document.getElementById('toast');
-    t.textContent = msg; // textContent — sem risco de XSS
+    t.textContent = msg;
     t.className = erro ? 'error' : '';
     t.classList.add('show');
     setTimeout(() => t.classList.remove('show'), 2800);
@@ -626,11 +1125,189 @@ function setLoading(show, msg = 'Carregando...') {
     document.getElementById('loading').classList.toggle('hidden', !show);
 }
 
-// ── Navegação ─────────────────────────────────
-let dadosGlobal = [];
+// ── Categorias: select dinâmico ───────────────
 
+// Retorna todas as categorias (padrão + custom), sem duplicatas
+function todasCategorias() {
+    const nomesCustom = categoriasCustom.map(c => c.nome);
+    return [...CATS_PADRAO, ...nomesCustom.filter(n => !CATS_PADRAO.includes(n))];
+}
+
+function reconstruirSelect() {
+    const sel = document.getElementById('descricao');
+    const valorAtual = sel.value;
+
+    // Limpa tudo menos a opção disabled inicial
+    sel.innerHTML = `
+        <option value="" disabled>Selecione a categoria</option>
+    `;
+
+    // Categorias padrão
+    CATS_PADRAO.forEach(c => {
+        const o = document.createElement('option');
+        o.value = c; o.textContent = c;
+        sel.appendChild(o);
+    });
+
+    // Separador + custom (se houver)
+    if (categoriasCustom.length > 0) {
+        const sep = document.createElement('option');
+        sep.disabled = true; sep.textContent = '──────────────────';
+        sel.appendChild(sep);
+
+        categoriasCustom.forEach(c => {
+            const o = document.createElement('option');
+            o.value = c.nome; o.textContent = c.nome;
+            sel.appendChild(o);
+        });
+    }
+
+    // Separador + criar nova
+    const sep2 = document.createElement('option');
+    sep2.disabled = true; sep2.textContent = '──────────────────';
+    sel.appendChild(sep2);
+
+    const nova = document.createElement('option');
+    nova.value = '__nova__'; nova.textContent = '＋ Criar nova categoria...';
+    sel.appendChild(nova);
+
+    // Restaura valor se ainda existir
+    if (valorAtual && valorAtual !== '__nova__' && todasCategorias().includes(valorAtual)) {
+        sel.value = valorAtual;
+    } else {
+        sel.value = '';
+    }
+}
+
+// Exibe/oculta o campo de nova categoria
+window.onCatChange = function(val) {
+    const wrap = document.getElementById('nova-cat-wrap');
+    if (val === '__nova__') {
+        wrap.classList.add('visible');
+        document.getElementById('nova-cat-input').focus();
+    } else {
+        wrap.classList.remove('visible');
+        document.getElementById('nova-cat-input').value = '';
+    }
+};
+
+// Adicionar nova categoria ao Firestore
+window.adicionarCategoria = async function() {
+    if (!auth.currentUser) { showToast('Sessão expirada.', true); return; }
+
+    const input = document.getElementById('nova-cat-input');
+    const nome = input.value.trim();
+
+    if (!validarCategoria(nome)) {
+        showToast('Nome inválido: use entre 2 e 40 caracteres, sem símbolos especiais.', true);
+        return;
+    }
+
+    // Verificar duplicata (case-insensitive)
+    const todasNow = todasCategorias().map(c => c.toLowerCase());
+    if (todasNow.includes(nome.toLowerCase())) {
+        showToast('Essa categoria já existe!', true);
+        return;
+    }
+
+    const btn = document.getElementById('btn-add-cat');
+    btn.disabled = true; btn.textContent = 'Salvando...';
+
+    try {
+        await addDoc(colCats, {
+            nome,
+            criadoEm: serverTimestamp(),
+            criadoPor: auth.currentUser.email
+        });
+        showToast('✓ Categoria "' + nome + '" criada!');
+        input.value = '';
+        // O onSnapshot das categorias vai atualizar o select automaticamente
+        // e selecionar a nova categoria
+        setTimeout(() => {
+            const sel = document.getElementById('descricao');
+            sel.value = nome;
+            document.getElementById('nova-cat-wrap').classList.remove('visible');
+        }, 400);
+    } catch(e) {
+        showToast('Erro ao salvar categoria.', true);
+    } finally {
+        btn.disabled = false; btn.textContent = 'Adicionar';
+    }
+};
+
+// Enter no campo de nova categoria
+document.getElementById('nova-cat-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); window.adicionarCategoria(); }
+});
+
+// ── Modal Categorias ──────────────────────────
+window.abrirModalCats = function() {
+    renderizarListaCats();
+    document.getElementById('modal-cats').classList.add('show');
+};
+window.fecharModalCats = function() {
+    document.getElementById('modal-cats').classList.remove('show');
+};
+document.getElementById('modal-cats').addEventListener('click', e => {
+    if (e.target === e.currentTarget) window.fecharModalCats();
+});
+
+function renderizarListaCats() {
+    const list = document.getElementById('cat-list');
+    list.innerHTML = '';
+
+    const todas = [
+        ...CATS_PADRAO.map(n => ({ nome: n, padrao: true, firestoreId: null })),
+        ...categoriasCustom.map(c => ({ nome: c.nome, padrao: false, firestoreId: c.firestoreId }))
+    ];
+
+    todas.forEach(cat => {
+        const item = document.createElement('div');
+        item.className = 'cat-item';
+        item.innerHTML = `
+            <span class="cat-item-name">${escHtml(cat.nome)}</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <span class="cat-item-badge ${cat.padrao ? 'padrao' : 'custom'}">${cat.padrao ? 'Padrão' : 'Custom'}</span>
+                ${!cat.padrao && cat.firestoreId
+                    ? `<button class="btn-cat-delete" title="Excluir categoria" data-id="${escHtml(cat.firestoreId)}">×</button>`
+                    : ''}
+            </div>
+        `;
+        list.appendChild(item);
+    });
+
+    // Event delegation para excluir
+    list.querySelectorAll('.btn-cat-delete').forEach(btn => {
+        btn.addEventListener('click', () => excluirCategoria(btn.dataset.id));
+    });
+}
+
+async function excluirCategoria(id) {
+    if (typeof id !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(id)) return;
+    if (!auth.currentUser) { showToast('Sessão expirada.', true); return; }
+
+    const cat = categoriasCustom.find(c => c.firestoreId === id);
+    if (!cat) return;
+
+    // Verificar se categoria está em uso
+    const emUso = dadosGlobal.some(d => d.descricao === cat.nome);
+    if (emUso) {
+        if (!confirm(`A categoria "${cat.nome}" está em uso em ${dadosGlobal.filter(d=>d.descricao===cat.nome).length} lançamento(s). Excluir mesmo assim?`)) return;
+    } else {
+        if (!confirm(`Excluir a categoria "${cat.nome}"?`)) return;
+    }
+
+    try {
+        await deleteDoc(doc(db, "categorias", id));
+        showToast('Categoria removida com sucesso');
+    } catch(e) {
+        showToast('Erro ao excluir categoria.', true);
+    }
+}
+
+// ── Navegação ─────────────────────────────────
 function mostrarPagina(id) {
-    ['page-login','page-index','page-graficos'].forEach(p => {
+    ['page-login','page-index','page-graficos','page-lembretes'].forEach(p => {
         document.getElementById(p).classList.remove('active');
     });
     document.getElementById(id).classList.add('active');
@@ -642,13 +1319,14 @@ window.irParaGraficos = function() {
     renderGraficos(dadosGlobal);
 };
 window.irParaIndex = function() { mostrarPagina('page-index'); };
+window.irParaLembretes = function() {
+    mostrarPagina('page-lembretes');
+    renderLembretes(lembretesGlobal, abaLembretesAtiva);
+};
 
 // ── Autenticação ──────────────────────────────
-
-// Monitorar estado de login (persiste entre recarregamentos)
 onAuthStateChanged(auth, user => {
     if (user) {
-        // SEGURANÇA: verificar se email está na lista autorizada
         if (!EMAILS_AUTORIZADOS.includes(user.email)) {
             signOut(auth);
             setLoading(false);
@@ -657,14 +1335,19 @@ onAuthStateChanged(auth, user => {
             document.getElementById('login-error').classList.add('show');
             return;
         }
-        // Usuário autenticado e autorizado
         setLoading(false);
         atualizarUserBar(user);
         mostrarPagina('page-index');
         iniciarListener();
+        iniciarListenerCats();
+        iniciarListenerLembretes();
     } else {
-        // Não logado
         if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; }
+        if (unsubscribeCats) { unsubscribeCats(); unsubscribeCats = null; }
+        if (unsubscribeLembretes) { unsubscribeLembretes(); unsubscribeLembretes = null; }
+        dadosGlobal = [];
+        categoriasCustom = [];
+        lembretesGlobal = [];
         setLoading(false);
         mostrarPagina('page-login');
     }
@@ -684,7 +1367,6 @@ window.fazerLogin = async function() {
 
     errEl.classList.remove('show');
 
-    // SEGURANÇA: Validações básicas no front
     if (!email || !senha) {
         errEl.textContent = 'Preencha e-mail e senha.';
         errEl.classList.add('show');
@@ -702,18 +1384,15 @@ window.fazerLogin = async function() {
 
     try {
         await signInWithEmailAndPassword(auth, email, senha);
-        // onAuthStateChanged cuida do resto
     } catch(e) {
         setLoading(false);
         btn.disabled = false;
         btn.textContent = 'Entrar';
-        // SEGURANÇA: mensagem genérica — não revelar se email ou senha estão errados
         errEl.textContent = 'E-mail ou senha inválidos.';
         errEl.classList.add('show');
     }
 };
 
-// Login ao pressionar Enter nos campos
 document.getElementById('login-senha').addEventListener('keydown', e => {
     if (e.key === 'Enter') window.fazerLogin();
 });
@@ -724,12 +1403,13 @@ document.getElementById('login-email').addEventListener('keydown', e => {
 window.fazerLogout = async function() {
     await signOut(auth);
     dadosGlobal = [];
+    categoriasCustom = [];
+    lembretesGlobal = [];
 };
 
-// ── Listener Firestore (só quando logado) ─────
+// ── Listener Firestore — lançamentos ─────────
 function iniciarListener() {
-    if (unsubscribeSnapshot) return; // já ativo
-
+    if (unsubscribeSnapshot) return;
     const q = query(col, orderBy('criadoEm', 'asc'));
     unsubscribeSnapshot = onSnapshot(q, snapshot => {
         setStatus(true);
@@ -741,18 +1421,297 @@ function iniciarListener() {
     });
 }
 
-// ── Excluir ───────────────────────────────────
+// ── Listener Firestore — categorias ──────────
+function iniciarListenerCats() {
+    if (unsubscribeCats) return;
+    const q = query(colCats, orderBy('criadoEm', 'asc'));
+    unsubscribeCats = onSnapshot(q, snapshot => {
+        categoriasCustom = snapshot.docs.map(d => ({ firestoreId: d.id, ...d.data() }));
+        reconstruirSelect();
+        // Atualizar modal se estiver aberto
+        if (document.getElementById('modal-cats').classList.contains('show')) {
+            renderizarListaCats();
+        }
+    }, err => {
+        console.error('Erro ao carregar categorias:', err);
+    });
+}
+
+// ── Listener Firestore — lembretes ────────────
+let abaLembretesAtiva = 'boleto';
+
+function iniciarListenerLembretes() {
+    if (unsubscribeLembretes) return;
+    const q = query(colLembretes, orderBy('criadoEm', 'asc'));
+    unsubscribeLembretes = onSnapshot(q, snapshot => {
+        lembretesGlobal = snapshot.docs.map(d => ({ firestoreId: d.id, ...d.data() }));
+        atualizarBadgeLembretes();
+        // Re-render se página de lembretes estiver ativa
+        if (document.getElementById('page-lembretes').classList.contains('active')) {
+            renderLembretes(lembretesGlobal, abaLembretesAtiva);
+        }
+    }, err => {
+        console.error('Erro ao carregar lembretes:', err);
+    });
+}
+
+// Badge de pendentes no botão da página inicial
+function atualizarBadgeLembretes() {
+    const hoje = new Date().toISOString().slice(0, 10);
+    const pendentes = lembretesGlobal.filter(l => {
+        if (l.status === 'pago' || l.status === 'recebido') return false;
+        return true;
+    }).length;
+    const badge = document.getElementById('badge-lembretes');
+    if (badge) {
+        if (pendentes > 0) {
+            badge.textContent = pendentes;
+            badge.style.display = 'inline-flex';
+        } else {
+            badge.style.display = 'none';
+        }
+    }
+}
+
+// ── Formulário de Lembrete ────────────────────
+document.getElementById('form-lembrete').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    if (!auth.currentUser) { showToast('Sessão expirada.', true); return; }
+
+    const btn = document.getElementById('btn-salvar-lembrete');
+    btn.disabled = true; btn.textContent = 'Salvando...';
+
+    const tipo      = document.getElementById('lem-tipo').value;
+    const descricao = document.getElementById('lem-descricao').value.trim();
+    const vencimento = document.getElementById('lem-vencimento').value;
+    const valorRaw  = document.getElementById('lem-valor').value;
+    const obs       = document.getElementById('lem-obs').value.trim();
+
+    const TIPOS_VALIDOS = ['boleto', 'pagamento', 'recebimento'];
+    if (!TIPOS_VALIDOS.includes(tipo)) {
+        showToast('Tipo inválido.', true);
+        btn.disabled = false; btn.textContent = 'Salvar Lembrete';
+        return;
+    }
+    if (!descricao || descricao.length < 2 || descricao.length > 80) {
+        showToast('Descrição deve ter entre 2 e 80 caracteres.', true);
+        btn.disabled = false; btn.textContent = 'Salvar Lembrete';
+        return;
+    }
+    if (!vencimento || !/^\d{4}-\d{2}-\d{2}$/.test(vencimento)) {
+        showToast('Data de vencimento inválida.', true);
+        btn.disabled = false; btn.textContent = 'Salvar Lembrete';
+        return;
+    }
+
+    const valor = valorRaw ? validarNumero(valorRaw) : 0;
+
+    try {
+        await addDoc(colLembretes, {
+            tipo,
+            descricao,
+            vencimento,
+            valor,
+            obs: obs.slice(0, 200),
+            status: 'pendente',
+            criadoEm: serverTimestamp(),
+            criadoPor: auth.currentUser.email
+        });
+        this.reset();
+        // Manter aba atual
+        document.getElementById('lem-tipo').value = abaLembretesAtiva;
+        showToast('✓ Lembrete salvo!');
+    } catch(e) {
+        showToast('Erro ao salvar lembrete.', true);
+    } finally {
+        btn.disabled = false; btn.textContent = 'Salvar Lembrete';
+    }
+});
+
+// Sincroniza select de tipo com aba ativa
+window.sincTipoForm = function(aba) {
+    document.getElementById('lem-tipo').value = aba;
+};
+
+// Marcar como pago/recebido/pendente
+window.alterarStatusLembrete = async function(id, novoStatus) {
+    if (typeof id !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(id)) return;
+    if (!auth.currentUser) { showToast('Sessão expirada.', true); return; }
+    try {
+        await updateDoc(doc(db, "lembretes", id), { status: novoStatus });
+        const msgs = { pago: '✓ Marcado como pago!', recebido: '✓ Marcado como recebido!', pendente: '↩ Reaberto como pendente' };
+        showToast(msgs[novoStatus] || '✓ Status atualizado');
+    } catch(e) {
+        showToast('Erro ao atualizar status.', true);
+    }
+};
+
+// Excluir lembrete
+window.excluirLembrete = async function(id) {
+    if (typeof id !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(id)) return;
+    if (!confirm('Excluir este lembrete?')) return;
+    if (!auth.currentUser) { showToast('Sessão expirada.', true); return; }
+    try {
+        await deleteDoc(doc(db, "lembretes", id));
+        showToast('Lembrete removido com sucesso');
+    } catch(e) {
+        showToast('Erro ao excluir.', true);
+    }
+};
+
+// Alternar aba
+window.mudarAbaLembrete = function(aba) {
+    abaLembretesAtiva = aba;
+    document.querySelectorAll('.lem-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.aba === aba);
+    });
+    sincTipoForm(aba);
+    renderLembretes(lembretesGlobal, aba);
+};
+
+// Calcular status de vencimento para UI
+function statusVencimento(vencimento, status) {
+    if (status === 'pago' || status === 'recebido') {
+        return {
+            classe: 'venc-ok',
+            cdNumber: '✓',
+            cdLabel: status === 'pago' ? 'Pago' : 'Recebido',
+            pillClasse: 'pill-ok',
+            pillLabel: status === 'pago' ? 'Pago' : 'Recebido'
+        };
+    }
+    const hoje = new Date(); hoje.setHours(0,0,0,0);
+    const v    = new Date(vencimento + 'T00:00:00');
+    const diff = Math.round((v - hoje) / 86400000);
+
+    if (diff < 0)   return { classe:'venc-vencido', cdNumber: Math.abs(diff), cdLabel: diff === -1 ? 'dia atrasado' : 'dias atrasado', pillClasse:'pill-vencido', pillLabel:'Vencido' };
+    if (diff === 0) return { classe:'venc-hoje',    cdNumber: 'HOJE', cdLabel: 'vence hoje!',      pillClasse:'pill-hoje',    pillLabel:'Hoje!' };
+    if (diff <= 3)  return { classe:'venc-urgente', cdNumber: diff,   cdLabel: diff === 1 ? 'dia restante' : 'dias restantes', pillClasse:'pill-urgente', pillLabel:`Urgente ${diff}d` };
+    if (diff <= 7)  return { classe:'venc-proximo', cdNumber: diff,   cdLabel: 'dias restantes',   pillClasse:'pill-proximo', pillLabel:`${diff} dias` };
+    return              { classe:'venc-normal',  cdNumber: diff,   cdLabel: 'dias restantes',   pillClasse:'pill-normal',  pillLabel:`${diff} dias` };
+}
+
+function fmtData(d) {
+    if (!d) return '—';
+    const [y,m,day] = d.split('-');
+    return `${day}/${m}/${y}`;
+}
+
+// ── Render Lembretes ──────────────────────────
+function renderLembretes(dados, aba) {
+    const lista = document.getElementById('lem-lista');
+    const filtrado = dados.filter(l => l.tipo === aba);
+
+    // Atualizar contador da aba
+    document.querySelectorAll('.lem-tab').forEach(t => {
+        if (t.dataset.aba === aba) {
+            const pending = filtrado.filter(l => l.status === 'pendente').length;
+            const countEl = t.querySelector('.tab-count');
+            if (countEl) { countEl.textContent = filtrado.length; }
+        }
+    });
+
+    // Atualizar todos os contadores
+    ['boleto','pagamento','recebimento'].forEach(tipo => {
+        const tab = document.querySelector(`.lem-tab[data-aba="${tipo}"]`);
+        if (tab) {
+            const all = dados.filter(l => l.tipo === tipo);
+            const pend = all.filter(l => l.status === 'pendente').length;
+            const countEl = tab.querySelector('.tab-count');
+            if (countEl) countEl.textContent = all.length;
+            const dotEl = tab.querySelector('.tab-dot');
+            if (dotEl) dotEl.style.display = pend > 0 ? 'inline-block' : 'none';
+        }
+    });
+
+    if (!filtrado.length) {
+        const nomes = { boleto: 'boletos', pagamento: 'lembretes de pagamento', recebimento: 'lembretes de recebimento' };
+        lista.innerHTML = `<div class="lem-empty">Nenhum ${nomes[aba]} cadastrado ainda.<br><small style="color:var(--text-muted);margin-top:6px;display:block">Use o formulário acima para adicionar.</small></div>`;
+        return;
+    }
+
+    // Ordenar: pendentes primeiro por vencimento, depois os pagos/recebidos
+    const pendentes = filtrado.filter(l => l.status === 'pendente').sort((a,b) => (a.vencimento||'').localeCompare(b.vencimento||''));
+    const concluidos = filtrado.filter(l => l.status !== 'pendente').sort((a,b) => (b.vencimento||'').localeCompare(a.vencimento||''));
+    const ordenado = [...pendentes, ...concluidos];
+
+    lista.innerHTML = '';
+    ordenado.forEach(l => {
+        const idSafe = /^[a-zA-Z0-9_-]+$/.test(l.firestoreId) ? l.firestoreId : '';
+        const sv = statusVencimento(l.vencimento, l.status);
+        const concluido = l.status === 'pago' || l.status === 'recebido';
+        const labelAcao = aba === 'recebimento' ? 'recebido' : 'pago';
+
+        const card = document.createElement('div');
+        card.className = `lem-card ${concluido ? 'lem-card-done' : ''} ${sv.classe}`;
+        card.innerHTML = `
+            <div class="lem-urgency-bar"></div>
+            <div class="lem-card-body">
+
+                <!-- Bloco Countdown -->
+                <div class="lem-countdown">
+                    <div class="lem-cd-number">${escHtml(String(sv.cdNumber))}</div>
+                    <div class="lem-cd-label">${escHtml(sv.cdLabel)}</div>
+                    <div class="lem-cd-date">${escHtml(fmtData(l.vencimento))}</div>
+                </div>
+
+                <!-- Conteúdo -->
+                <div class="lem-card-content">
+                    <div>
+                        <div class="lem-card-top-row">
+                            <div>
+                                <div class="lem-descricao">${escHtml(l.descricao)}</div>
+                                ${l.obs ? `<div class="lem-obs">${escHtml(l.obs)}</div>` : ''}
+                            </div>
+                            ${l.valor > 0 ? `
+                            <div class="lem-valor-wrap">
+                                <div class="lem-valor">${escHtml(fmt(l.valor))}</div>
+                                <div class="lem-valor-label">valor</div>
+                            </div>` : ''}
+                        </div>
+                        <div style="margin-top:12px">
+                            <span class="lem-status-pill ${sv.pillClasse}">
+                                <span class="pill-dot"></span>
+                                ${escHtml(sv.pillLabel)}
+                            </span>
+                        </div>
+                    </div>
+                    ${idSafe ? `
+                    <div class="lem-card-actions">
+                        ${!concluido
+                            ? `<button class="btn-lem-acao" data-id="${escHtml(idSafe)}" data-status="${labelAcao}">
+                                ✓ ${aba === 'recebimento' ? 'Marcar como Recebido' : 'Marcar como Pago'}
+                               </button>`
+                            : `<button class="btn-lem-reabrir" data-id="${escHtml(idSafe)}" data-status="pendente">
+                                ↩ Reabrir
+                               </button>`
+                        }
+                        <button class="btn-lem-del" data-id="${escHtml(idSafe)}">× Excluir</button>
+                    </div>` : ''}
+                </div>
+            </div>
+        `;
+        lista.appendChild(card);
+    });
+
+    // Events
+    lista.querySelectorAll('.btn-lem-acao, .btn-lem-reabrir').forEach(btn => {
+        btn.addEventListener('click', () => window.alterarStatusLembrete(btn.dataset.id, btn.dataset.status));
+    });
+    lista.querySelectorAll('.btn-lem-del').forEach(btn => {
+        btn.addEventListener('click', () => window.excluirLembrete(btn.dataset.id));
+    });
+}
+
+// ── Excluir lançamento ────────────────────────
 window.excluir = async function(id) {
-    // SEGURANÇA: validar que id é uma string simples (ID do Firestore)
     if (typeof id !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(id)) return;
     if (!confirm('Excluir este lançamento?')) return;
-
-    // SEGURANÇA: verificar se usuário ainda está autenticado
     if (!auth.currentUser) { showToast('Sessão expirada. Faça login novamente.', true); return; }
 
     try {
         await deleteDoc(doc(db, "lancamentos", id));
-        showToast('🗑 Registro removido');
+        showToast('Registro removido com sucesso');
     } catch(e) {
         showToast('Erro ao excluir.', true);
     }
@@ -761,36 +1720,49 @@ window.excluir = async function(id) {
 // ── Formulário ────────────────────────────────
 document.getElementById('form-lancamento').addEventListener('submit', async function(e) {
     e.preventDefault();
-
-    // SEGURANÇA: verificar autenticação antes de qualquer operação
     if (!auth.currentUser) { showToast('Sessão expirada. Faça login novamente.', true); return; }
 
     const btn = document.getElementById('btn-salvar');
     btn.disabled = true;
     btn.textContent = 'Salvando...';
 
-    // SEGURANÇA: Validar e sanitizar todos os valores
     const mes       = document.getElementById('mes').value;
     const nome      = document.getElementById('nome').value;
-    const descricao = document.getElementById('descricao').value;
     const dataVal   = document.getElementById('Data').value;
+    let   descricao = document.getElementById('descricao').value;
 
-    const MESES_VALIDOS = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
-    const NOMES_VALIDOS = ['Laudevir','Neia','Miguel'];
-    const CATS_VALIDAS  = ['Alimentação','Transporte','Moradia','Saúde','Educação','Lazer','Vestuário','Serviços e Contas','Farmácia','Investimentos','Receita','Outros'];
-
-    if (!MESES_VALIDOS.includes(mes) || !NOMES_VALIDOS.includes(nome) || !CATS_VALIDAS.includes(descricao)) {
-        showToast('Valores inválidos no formulário.', true);
+    // Se usuário tentou salvar com __nova__ ainda selecionado
+    if (descricao === '__nova__') {
+        showToast('Adicione a nova categoria antes de salvar.', true);
         btn.disabled = false;
-        btn.textContent = '✦ Salvar Lançamento';
+        btn.textContent = 'Salvar Lançamento';
+        document.getElementById('nova-cat-input').focus();
         return;
     }
 
-    // SEGURANÇA: Validar data (formato YYYY-MM-DD)
+    const MESES_VALIDOS = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
+    const NOMES_VALIDOS = ['Laudevir','Neia','Miguel'];
+
+    if (!MESES_VALIDOS.includes(mes) || !NOMES_VALIDOS.includes(nome)) {
+        showToast('Valores inválidos no formulário.', true);
+        btn.disabled = false;
+        btn.textContent = 'Salvar Lançamento';
+        return;
+    }
+
+    // Validar categoria: padrão ou custom conhecida
+    const todasValidas = todasCategorias();
+    if (!todasValidas.includes(descricao)) {
+        showToast('Categoria inválida. Selecione ou crie uma categoria.', true);
+        btn.disabled = false;
+        btn.textContent = 'Salvar Lançamento';
+        return;
+    }
+
     if (!/^\d{4}-\d{2}-\d{2}$/.test(dataVal)) {
         showToast('Data inválida.', true);
         btn.disabled = false;
-        btn.textContent = '✦ Salvar Lançamento';
+        btn.textContent = 'Salvar Lançamento';
         return;
     }
 
@@ -800,7 +1772,7 @@ document.getElementById('form-lancamento').addEventListener('submit', async func
     if (despesa === 0 && receita === 0) {
         showToast('Informe um valor de despesa ou receita.', true);
         btn.disabled = false;
-        btn.textContent = '✦ Salvar Lançamento';
+        btn.textContent = 'Salvar Lançamento';
         return;
     }
 
@@ -814,15 +1786,16 @@ document.getElementById('form-lancamento').addEventListener('submit', async func
             receita,
             saldo:     receita - despesa,
             criadoEm:  serverTimestamp(),
-            criadoPor: auth.currentUser.email   // rastreabilidade
+            criadoPor: auth.currentUser.email
         });
         this.reset();
+        document.getElementById('nova-cat-wrap').classList.remove('visible');
         showToast('✓ Lançamento salvo!');
     } catch(e) {
         showToast('Erro ao salvar.', true);
     } finally {
         btn.disabled = false;
-        btn.textContent = '✦ Salvar Lançamento';
+        btn.textContent = 'Salvar Lançamento';
     }
 });
 
@@ -836,7 +1809,6 @@ function renderTabela(dados) {
         return;
     }
 
-    // SEGURANÇA: usar escHtml em todos os dados vindos do banco
     const rows = dados.map((l, i) => {
         const tr = document.createElement('tr');
 
@@ -850,7 +1822,6 @@ function renderTabela(dados) {
             ? `<span class="value-saldo-pos">${escHtml(fmt(l.saldo))}</span>`
             : `<span class="value-saldo-neg">${escHtml(fmt(l.saldo))}</span>`;
 
-        // SEGURANÇA: firestoreId validado antes de usar no onclick
         const idSafe = /^[a-zA-Z0-9_-]+$/.test(l.firestoreId) ? l.firestoreId : '';
 
         tr.innerHTML = `
@@ -862,7 +1833,7 @@ function renderTabela(dados) {
             <td>${despesaHtml}</td>
             <td>${receitaHtml}</td>
             <td>${saldoHtml}</td>
-            <td>${idSafe ? `<button class="btn btn-danger" data-id="${escHtml(idSafe)}">✕</button>` : ''}</td>
+            <td>${idSafe ? `<button class="btn btn-danger" data-id="${escHtml(idSafe)}">×</button>` : ''}</td>
         `;
         return tr;
     });
@@ -870,7 +1841,6 @@ function renderTabela(dados) {
     tbody.innerHTML = '';
     rows.forEach(tr => tbody.appendChild(tr));
 
-    // SEGURANÇA: event delegation para evitar onclick inline com dados do usuário
     tbody.querySelectorAll('.btn-danger').forEach(btn => {
         btn.addEventListener('click', () => window.excluir(btn.dataset.id));
     });
@@ -878,7 +1848,7 @@ function renderTabela(dados) {
 
 // ── Gráficos ──────────────────────────────────
 const ORDEM_MESES = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
-const CORES = ['#f0aa00','#ef4444','#22c55e','#3b82f6','#9b59b6','#f39c12','#1abc9c','#e91e63','#00bcd4','#8bc34a','#ff5722','#e67e22'];
+const CORES = ['#f0aa00','#ef4444','#22c55e','#3b82f6','#9b59b6','#f39c12','#1abc9c','#e91e63','#00bcd4','#8bc34a','#ff5722','#e67e22','#2ecc71','#e74c3c','#3498db','#1abc9c'];
 let charts = {};
 
 function destroyCharts() {
@@ -905,6 +1875,7 @@ function renderGraficos(dados) {
     document.getElementById('total-des').textContent = fmt(totalDes);
     document.getElementById('total-sal').textContent = fmt(totalRec - totalDes);
 
+    // Gráfico 1 — Receitas vs Despesas vs Saldo por Mês
     const recMes = {}, desMes = {};
     dados.forEach(d => {
         recMes[d.mes] = (recMes[d.mes] || 0) + (d.receita || 0);
@@ -925,37 +1896,73 @@ function renderGraficos(dados) {
         ]}, options: chartOpts()
     });
 
+    // Gráfico 2 — Evolução do Saldo
     charts.g2 = new Chart(document.getElementById('g2'), {
         type: 'line',
         data: { labels: meses, datasets: [{ label:'Saldo', data:saldo,
             borderColor:'#3b82f6', backgroundColor:'rgba(59,130,246,.1)',
             fill:true, tension:.3, pointBackgroundColor:'#3b82f6', borderWidth:2.5
-        }]}, options: chartOpts({ scales:{x:{ticks:{color:'#475569'},grid:{color:'rgba(255,255,255,.05)'}},y:{ticks:{color:'#475569'},grid:{color:'rgba(255,255,255,.05)'}}} })
+        }]}, options: chartOpts()
     });
 
+    // Gráfico 3 — Despesas por Pessoa
     const desPessoa = {};
     dados.filter(d => d.despesa > 0).forEach(d => desPessoa[d.nome] = (desPessoa[d.nome]||0) + d.despesa);
     charts.g3 = new Chart(document.getElementById('g3'), {
         type: 'doughnut',
-        data: { labels:Object.keys(desPessoa), datasets:[{ data:Object.values(desPessoa), backgroundColor:CORES, borderWidth:2, borderColor:'#111827' }] },
-        options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'bottom', labels:{ color:'#94a3b8' } }, tooltip:{ callbacks:{ label: ctx => ' '+fmt(ctx.parsed) } } } }
+        data: { labels:Object.keys(desPessoa), datasets:[{
+            data:Object.values(desPessoa), backgroundColor:CORES,
+            borderWidth:2, borderColor:'#111827'
+        }]},
+        options: {
+            responsive:true, maintainAspectRatio:false,
+            plugins:{
+                legend:{ position:'bottom', labels:{ color:'#94a3b8' } },
+                tooltip:{ callbacks:{ label: ctx => ' '+fmt(ctx.parsed) } }
+            }
+        }
     });
 
+    // Gráfico 4 — Receitas por Pessoa
     const recPessoa = {};
     dados.filter(d => d.receita > 0).forEach(d => recPessoa[d.nome] = (recPessoa[d.nome]||0) + d.receita);
     charts.g4 = new Chart(document.getElementById('g4'), {
         type: 'bar',
-        data: { labels:Object.keys(recPessoa), datasets:[{ label:'Receita', data:Object.values(recPessoa), backgroundColor:'rgba(34,197,94,.7)', borderRadius:5 }] },
+        data: { labels:Object.keys(recPessoa), datasets:[{
+            label:'Receita', data:Object.values(recPessoa),
+            backgroundColor:'rgba(34,197,94,.7)', borderRadius:5
+        }]},
         options: chartOpts({ plugins:{ legend:{ display:false } } })
     });
 
+    // Gráfico 5 — Despesas por Categoria (dinâmico — inclui todas as categorias, padrão e custom)
     const desCat = {};
-    dados.filter(d => d.despesa > 0).forEach(d => desCat[d.descricao] = (desCat[d.descricao]||0) + d.despesa);
+    dados.filter(d => d.despesa > 0).forEach(d => {
+        const cat = d.descricao || 'Sem categoria';
+        desCat[cat] = (desCat[cat] || 0) + d.despesa;
+    });
     const catSort = Object.entries(desCat).sort((a,b) => b[1]-a[1]);
+
+    // Cores dinâmicas — gera mais cores se necessário
+    const coresCat = catSort.map((_, i) => CORES[i % CORES.length]);
+
     charts.g5 = new Chart(document.getElementById('g5'), {
         type: 'doughnut',
-        data: { labels:catSort.map(c=>c[0]), datasets:[{ data:catSort.map(c=>c[1]), backgroundColor:CORES, borderWidth:2, borderColor:'#111827' }] },
-        options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'bottom', labels:{ color:'#94a3b8' } }, tooltip:{ callbacks:{ label: ctx => ' '+fmt(ctx.parsed) } } } }
+        data: {
+            labels: catSort.map(c=>c[0]),
+            datasets:[{
+                data: catSort.map(c=>c[1]),
+                backgroundColor: coresCat,
+                borderWidth:2, borderColor:'#111827'
+            }]
+        },
+        options: {
+            responsive:true, maintainAspectRatio:false,
+            plugins:{
+                legend:{ position:'bottom', labels:{ color:'#94a3b8', boxWidth:12 } },
+                tooltip:{ callbacks:{ label: ctx => ' '+fmt(ctx.parsed) } }
+            }
+        }
     });
 }
 </script>
